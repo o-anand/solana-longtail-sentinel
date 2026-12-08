@@ -1,0 +1,175 @@
+{
+  "_note": "Illustrative offline snapshots for demo and tests. NOT live market data. Used only when COINGECKO_API_KEY is unset or CoinGecko is unavailable; every result built from it is labelled MODE: FIXTURE_FALLBACK.",
+  "generatedAt": "2026-12-08T00:00:00.000Z",
+  "tokens": [
+    {
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "symbol": "BONK",
+      "name": "Bonk",
+      "onchain": {
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "supply": "9360000000000000000",
+        "decimals": 5
+      },
+      "pools": [
+        {
+          "address": "FixturePoolBonkRaydium111111111111111111",
+          "dex": "raydium",
+          "name": "BONK / SOL 0.25%",
+          "liquidityUsd": 6200000,
+          "volume24hUsd": 5400000,
+          "fdvUsd": 1450000000,
+          "priceUsd": 1.98e-05,
+          "createdAt": "2023-01-01T00:00:00.000Z"
+        },
+        {
+          "address": "FixturePoolBonkOrca11111111111111111111111",
+          "dex": "orca",
+          "name": "BONK / USDC 0.3%",
+          "liquidityUsd": 2900000,
+          "volume24hUsd": 2100000,
+          "fdvUsd": 1450000000,
+          "priceUsd": 1.982e-05,
+          "createdAt": "2023-01-03T00:00:00.000Z"
+        },
+        {
+          "address": "FixturePoolBonkMeteora1111111111111111111",
+          "dex": "meteora",
+          "name": "BONK / SOL 0.2%",
+          "liquidityUsd": 1100000,
+          "volume24hUsd": 700000,
+          "fdvUsd": 1450000000,
+          "priceUsd": 1.979e-05,
+          "createdAt": "2023-02-10T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "symbol": "JUP",
+      "name": "Jupiter",
+      "onchain": {
+        "mintAuthority": null,
+        "freezeAuthority": null,
+        "supply": "9999999999000000",
+        "decimals": 6
+      },
+      "pools": [
+        {
+          "address": "FixturePoolJupMeteora111111111111111111111",
+          "dex": "meteora",
+          "name": "JUP / USDC 0.1%",
+          "liquidityUsd": 8500000,
+          "volume24hUsd": 14000000,
+          "fdvUsd": 3300000000,
+          "priceUsd": 0.47,
+          "createdAt": "2024-01-31T00:00:00.000Z"
+        },
+        {
+          "address": "FixturePoolJupOrca1111111111111111111111111",
+          "dex": "orca",
+          "name": "JUP / SOL 0.3%",
+          "liquidityUsd": 4200000,
+          "volume24hUsd": 6000000,
+          "fdvUsd": 3300000000,
+          "priceUsd": 0.4702,
+          "createdAt": "2024-02-01T00:00:00.000Z"
+        },
+        {
+          "address": "FixturePoolJupRaydium11111111111111111111",
+          "dex": "raydium",
+          "name": "JUP / USDC 0.25%",
+          "liquidityUsd": 3000000,
+          "volume24hUsd": 3500000,
+          "fdvUsd": 3300000000,
+          "priceUsd": 0.4698,
+          "createdAt": "2024-02-05T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "mint": "NovaMidCapDemoMint1111111111111111111111111",
+      "symbol": "NOVA",
+      "name": "Nova Mid-Cap Demo",
+      "onchain": {
+        "mintAuthority": null,
+        "freezeAuthority": "FreezeAuthorityDemoKey1111111111111111111111",
+        "supply": "1000000000000000",
+        "decimals": 6
+      },
+      "pools": [
+        {
+          "address": "FixturePoolNovaRaydium11111111111111111111",
+          "dex": "raydium",
+          "name": "NOVA / SOL 0.25%",
+          "liquidityUsd": 85000,
+          "volume24hUsd": 40000,
+          "fdvUsd": 9000000,
+          "priceUsd": 0.0412,
+          "createdAt": "2026-10-09T00:00:00.000Z"
+        },
+        {
+          "address": "FixturePoolNovaOrca111111111111111111111111",
+          "dex": "orca",
+          "name": "NOVA / USDC 0.3%",
+          "liquidityUsd": 30000,
+          "volume24hUsd": 9000,
+          "fdvUsd": 9000000,
+          "priceUsd": 0.0439,
+          "createdAt": "2026-10-12T00:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "mint": "TrapMintLowLiqDemo1111111111111111111111111",
+      "symbol": "TRAP",
+      "name": "Low-Liquidity Trap Demo",
+      "onchain": {
+        "mintAuthority": "MintAuthorityDemoKey11111111111111111111111",
+        "freezeAuthority": "FreezeAuthorityDemoKey1111111111111111111111",
+        "supply": "100000000000000000",
+        "decimals": 9
+      },
+      "pools": [
+        {
+          "address": "FixturePoolTrapRaydium11111111111111111111",
+          "dex": "raydium",
+          "name": "TRAP / SOL 1%",
+          "liquidityUsd": 4200,
+          "volume24hUsd": 380,
+          "fdvUsd": 48000000,
+          "priceUsd": 0.00048,
+          "createdAt": "2026-12-07T18:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "wallets": [
+    {
+      "address": "DemoPurseTraderFixture111111111111111111",
+      "holdings": [
+        {
+          "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+          "uiAmount": 25000000
+        },
+        {
+          "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+          "uiAmount": 1200
+        },
+        {
+          "mint": "NovaMidCapDemoMint1111111111111111111111111",
+          "uiAmount": 150000
+        },
+        {
+          "mint": "TrapMintLowLiqDemo1111111111111111111111111",
+          "uiAmount": 40000000
+        },
+        {
+          "mint": "UnknownDustMint1111111111111111111111111111",
+          "uiAmount": 7777
+        }
+      ]
+    }
+  ]
+}
