@@ -6,14 +6,14 @@ Deadline: 15 Dec 2026, 23:59 UTC
 
 ## Fill these in before submitting (only things I could not do for you)
 - [ ] Demo video link (up to 3 minutes, YouTube / Loom / X, public): `PASTE_VIDEO_LINK`
-- [ ] Public GitHub repo URL after you push: https://github.com/theRayDev/solana-longtail-sentinel
+- [ ] Public GitHub repo URL after you push: https://github.com/o-anand/solana-longtail-sentinel
 - [ ] Log in to Superteam Earn and confirm your profile and wallet details
 
 ## What the listing asks for, and where each item is
 | Requirement | Status | Where |
 | --- | --- | --- |
 | Link to live app or demo (no UI: link the repo) | Use the repo link | GitHub repo |
-| Public GitHub repo | After you push | `gh repo create theRayDev/solana-longtail-sentinel --public --source . --push` |
+| Public GitHub repo | After you push | `gh repo create o-anand/solana-longtail-sentinel --public --source . --push` |
 | Demo video up to 3 min | Recorded 34s dashboard walkthrough; add MCP segment | `demo/sentinel-dashboard-demo.webm`, `pnpm demo:mcp` |
 | README: setup steps and `.env.example` | Done | README.md, .env.example |
 | README: "How Coingecko API is used" | Done | README.md |
