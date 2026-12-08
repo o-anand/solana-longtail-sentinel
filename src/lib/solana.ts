@@ -1,8 +1,19 @@
+import { setDefaultResultOrder } from "node:dns";
+import { setDefaultAutoSelectFamilyAttemptTimeout } from "node:net";
 import { Connection, PublicKey } from "@solana/web3.js";
 import { z } from "zod";
 import type { Onchain } from "./types";
 
 /** Read-only Solana RPC helpers. No signing, no private keys, no transactions. */
+
+// Some networks black-hole IPv6 to public RPCs, which makes Node fetch time out while curl works.
+// Prefer IPv4 and give happy-eyeballs a longer per-address window. Best effort, never fatal.
+try {
+  setDefaultResultOrder("ipv4first");
+  setDefaultAutoSelectFamilyAttemptTimeout(1000);
+} catch {
+  /* unsupported runtime */
+}
 
 const TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
 const TOKEN_2022_PROGRAM = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb";

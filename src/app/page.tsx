@@ -20,6 +20,7 @@ const PRESETS: Array<{ label: string; kind: Kind; address: string }> = [
   { label: "Demo wallet", kind: "wallet", address: "DemoPurseTraderFixture111111111111111111" },
 ];
 
+const yn = (b: boolean | null) => (b === null ? "unknown (RPC unavailable)" : b ? "yes" : "NO");
 const usd = (n: number | null | undefined) =>
   n === null || n === undefined ? "n/a" : n >= 1 ? `$${n.toLocaleString(undefined, { maximumFractionDigits: 2 })}` : `$${n}`;
 
@@ -165,8 +166,8 @@ export default function Page() {
               <div><div className="k">Total liquidity</div><div className="v">{usd(brief.metrics.total_liquidity_usd)}</div></div>
               <div><div className="k">FDV / liquidity</div><div className="v">{brief.metrics.fdv_to_liq_ratio ?? "n/a"}</div></div>
               <div><div className="k">DEX spread</div><div className="v">{brief.metrics.dex_spread_pct === null ? "n/a" : `${brief.metrics.dex_spread_pct}%`}</div></div>
-              <div><div className="k">Mint authority renounced</div><div className="v">{String(brief.guardrail.onchainChecks.mintAuthorityRenounced)}</div></div>
-              <div><div className="k">Freeze authority renounced</div><div className="v">{String(brief.guardrail.onchainChecks.freezeAuthorityRenounced)}</div></div>
+              <div><div className="k">Mint authority renounced</div><div className="v">{yn(brief.guardrail.onchainChecks.mintAuthorityRenounced)}</div></div>
+              <div><div className="k">Freeze authority renounced</div><div className="v">{yn(brief.guardrail.onchainChecks.freezeAuthorityRenounced)}</div></div>
             </div>
             <div className="mono" style={{ marginTop: 8 }}>{brief.guardrail.basis}</div>
           </div>

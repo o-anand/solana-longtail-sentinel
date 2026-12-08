@@ -72,7 +72,7 @@ Base `https://pro-api.coingecko.com/api/v3`, header `x-cg-pro-api-key`, key read
 
 Retries on 429 and 5xx with backoff (honours `Retry-After`). Any persistent failure or invalid payload (checked with zod) falls back to fixtures and the result says so. Errors are redacted so the key never appears in messages or responses.
 
-Not verified against the live API in this build: the exact response shapes of these endpoints and the megafilter route (`/onchain/pools/megafilter?networks=solana`, per CoinGecko docs as relayed by Om) were written from CoinGecko's documented JSON:API format and are covered by mocked tests only. Run one live call before the demo.
+Verified live (Dec 2026): token pools for BONK and JUP, megafilter discovery (10 pools), and public Solana RPC mint authorities. Wallet enrichment via `tokens/multi` is covered by mocked tests only; synthetic demo tokens and the demo wallet are always served from fixtures and labelled `FIXTURE_FALLBACK`.
 
 ## Solana integration
 
