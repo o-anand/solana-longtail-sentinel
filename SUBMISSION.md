@@ -1,7 +1,7 @@
 # Submission: Solana Long-Tail Sentinel (AI Agents track)
 
 Repo: https://github.com/theRayDev/solana-longtail-sentinel
-Demo video: demo/dashboard-demo.mp4 (dashboard). Upload this plus a short `pnpm mcp` segment to YouTube/Loom and paste that link.
+Demo video: paste your YouTube or Loom link here (upload demo/sentinel-dashboard-demo.webm, 34s, plus a short pnpm mcp clip).
 
 ## Short description
 Deterministic, replay-verifiable risk checks for Solana long-tail tokens, as a dashboard and an MCP server, built on CoinGecko on-chain DEX data.
