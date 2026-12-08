@@ -21,6 +21,35 @@ export SOLANA_RPC_URL=...         # optional, defaults to public mainnet-beta
 
 Checks: `pnpm typecheck`, `pnpm test`, `pnpm build`.
 
+## Screenshots
+
+Captured with no API key, so these are labelled `MODE: FIXTURE_FALLBACK`. With a key the BONK analysis and discovery run `MODE: LIVE`.
+
+![Token analysis](docs/screenshots/1-token-analysis.png)
+![Low-liquidity trap](docs/screenshots/2-trap-fixture.png)
+![Wallet triage](docs/screenshots/3-wallet-triage.png)
+![Pool discovery](docs/screenshots/4-discovery.png)
+
+## How CoinGecko API is used
+
+CoinGecko on-chain DEX data drives every verdict. Each risk flag cites the exact CoinGecko metric behind it.
+
+- `GET /onchain/networks/solana/tokens/{mint}/pools`: all pools for a token (liquidity, 24h volume, price, FDV, pool age). Feeds token analysis.
+- `GET /onchain/networks/solana/tokens/multi/{addresses}`: token-level price, liquidity and FDV in batches of 30. Feeds wallet triage.
+- `GET /onchain/pools/megafilter?networks=solana`, then `/onchain/networks/solana/new_pools`: discovery of long-tail pools.
+
+Data shown in the app is attributed to CoinGecko API in the page footer. The key is read only from `process.env.COINGECKO_API_KEY`.
+
+## How Solana is used
+
+- Read-only Solana RPC (`@solana/web3.js`): `getParsedAccountInfo` for mint supply, decimals, mint authority and freeze authority, which feed the MINT_AUTHORITY_ACTIVE and FREEZE_AUTHORITY_ACTIVE flags.
+- `getParsedTokenAccountsByOwner` (Token and Token-2022 programs) to read a wallet's SPL holdings for triage.
+- The agent never asks for a private key and never sends a transaction. It is a pre-trade check an agent runs before it signs a swap.
+
+## Built during the hackathon
+
+The whole repository is new work for the Long Tail hackathon. The first commit is dated 2026-12-08, inside the 1 to 15 December build window.
+
 ## Architecture
 
 ```

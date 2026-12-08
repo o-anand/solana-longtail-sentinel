@@ -226,6 +226,11 @@ export default function Page() {
           </table>
         </div>
       )}
+      <p className="sub" style={{ marginTop: 24 }}>
+        Market and DEX pool data powered by{" "}
+        <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener noreferrer">CoinGecko API</a>. Mint
+        authorities read from Solana RPC. Not financial advice.
+      </p>
     </main>
   );
 }
