@@ -37,9 +37,11 @@ export async function analyzeToken(mint: string, deps: Deps = {}): Promise<RiskB
 export async function scanWallet(address: string, deps: Deps = {}): Promise<WalletReport> {
   assertAddress(address, "wallet");
   const fx = fixtureWallet(address);
+  const demo = fx?.demo === true;
   let holdingsSource: "RPC" | "FIXTURE" = "RPC";
   let balances: Array<{ mint: string; uiAmount: number }>;
-  if (fx && !resolveApiKey(deps.cg)) {
+  if (fx && (demo || !resolveApiKey(deps.cg))) {
+    // Synthetic demo wallet: holdings and pricing both come from the fixture, even when a key is set.
     holdingsSource = "FIXTURE";
     balances = fx.holdings;
   } else {
@@ -51,7 +53,7 @@ export async function scanWallet(address: string, deps: Deps = {}): Promise<Wall
   }
   const { mode, tokens } = await getTokensMulti(
     balances.map((b) => b.mint),
-    deps.cg,
+    demo ? { ...deps.cg, apiKey: "" } : deps.cg,
   );
   const info = new Map(tokens.map((t) => [t.mint, t]));
   const holdings = balances.map((b) => triageHolding(b.mint, b.uiAmount, info.get(b.mint)));

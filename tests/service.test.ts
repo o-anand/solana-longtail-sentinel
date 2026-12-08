@@ -76,3 +76,17 @@ describe("service", () => {
     expect(r.holdings.some((h) => h.tier === "UNPRICED")).toBe(true);
   });
 });
+
+describe("demo fixtures with a key set", () => {
+  it("serves the synthetic trap token and demo wallet from fixtures even when a key is present", async () => {
+    const fetchMock = vi.fn(async (_u: string) => jsonResponse({}, 404));
+    const cg = { apiKey: KEY, fetch: fetchMock as never };
+    const brief = await analyzeToken("TrapMintLowLiqDemo1111111111111111111111111", { cg });
+    expect(brief.mode).toBe("FIXTURE_FALLBACK");
+    expect(brief.verdict).toBe("HIGH_RISK");
+    const w = await scanWallet("DemoPurseTraderFixture111111111111111111", { cg });
+    expect(w.holdingsSource).toBe("FIXTURE");
+    expect(w.mode).toBe("FIXTURE_FALLBACK");
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});

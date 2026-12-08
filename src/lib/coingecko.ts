@@ -54,6 +54,8 @@ const FixtureSchema = z.object({
       mint: z.string(),
       symbol: z.string(),
       name: z.string(),
+      /** Demo-only synthetic token: never exists on-chain, so it is always served from the fixture. */
+      demo: z.boolean().optional(),
       onchain: OnchainSchema.nullable(),
       pools: z.array(PoolSchema),
     }),
@@ -61,6 +63,7 @@ const FixtureSchema = z.object({
   wallets: z.array(
     z.object({
       address: z.string(),
+      demo: z.boolean().optional(),
       holdings: z.array(z.object({ mint: z.string(), uiAmount: z.number() })),
     }),
   ),
@@ -79,6 +82,10 @@ export function fixtureSnapshot(mint: string): TokenSnapshot | null {
     fetchedAt: FIXTURES.generatedAt,
     mode: "FIXTURE_FALLBACK",
   };
+}
+
+export function isDemoMint(mint: string): boolean {
+  return FIXTURES.tokens.some((t) => t.mint === mint && t.demo === true);
 }
 
 export function fixtureWallet(address: string) {
@@ -235,7 +242,7 @@ function now(deps: CgDeps): string {
 
 /** Live pools for one mint, or the fixture snapshot. `onchain` is filled by the caller in live mode. */
 export async function getTokenSnapshot(mint: string, deps: CgDeps = {}): Promise<TokenSnapshot> {
-  if (!resolveApiKey(deps)) return requireFixture(mint);
+  if (isDemoMint(mint) || !resolveApiKey(deps)) return requireFixture(mint);
   try {
     const raw = await cgGet(
       `/onchain/networks/solana/tokens/${encodeURIComponent(mint)}/pools?include=base_token,quote_token&page=1`,
