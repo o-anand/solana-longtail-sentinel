@@ -104,6 +104,8 @@ Tools: `analyze_solana_token`, `scan_solana_wallet`, `discover_longtail_pools`, 
 5. Click Discover long-tail pools.
 6. In Claude or Cursor with the MCP server wired in: ask "Is TrapMintLowLiqDemo1111111111111111111111111 safe to buy?", let it call `analyze_solana_token`, then have it call `verify_risk_brief` on the result. Edit the score by hand and show verification fail.
 
+No MCP client handy? `pnpm demo:mcp` drives the stdio server for you: lists the tools, analyzes the trap token, verifies the brief, then forges the score and shows verification fail. `pnpm demo` records the dashboard walkthrough to `demo/*.webm` (run `pnpm dev` in another terminal).
+
 ## Layout
 
 ```
